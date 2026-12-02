@@ -1,0 +1,51 @@
+#main .framer-1tj7ai6-container {
+  width: 9.75rem;
+}
+
+#main .framer-0SFJA.framer-j8powr {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .08rem .28rem;
+}
+
+#main .framer-0SFJA .framer-zrl2hj {
+  flex: 0 0 100%;
+}
+
+#main .framer-0SFJA :is(.framer-zrl2hj, .framer-1lkw8dk, .framer-iwvc11) {
+  width: auto;
+  white-space: nowrap;
+}
+
+#main .framer-0SFJA :is(.framer-1lkw8dk, .framer-iwvc11) {
+  flex: none;
+}
+
+#main .framer-0SFJA :is(h3, p) {
+  font-size: .9rem;
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+#main :is(.framer-1lcfsaf, .framer-12r4tpl, .framer-186a01u, .framer-ru7es1) h2 {
+  font-size: clamp(1.85rem, 7vw, 3.4rem);
+  line-height: .94;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+#main .framer-1gkz7as {
+  flex-wrap: wrap;
+  column-gap: .7rem;
+}
+
+#main .framer-1gkz7as > .ssr-variant {
+  max-width: 100%;
+}
+
+@media (min-width: 810px) {
+  #main :is(.framer-1lcfsaf, .framer-12r4tpl, .framer-186a01u, .framer-ru7es1) h2 {
+    font-size: clamp(2.25rem, 3.5vw, 4rem);
+  }
+}

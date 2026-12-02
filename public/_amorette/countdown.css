@@ -1,0 +1,72 @@
+.wedding-countdown {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(3.75rem, 8vw, 7.5rem) clamp(1rem, 5vw, 3rem);
+  background: #faf8f6;
+  color: #302a26;
+  font-family: "Cormorant Infant", Georgia, serif;
+  text-align: center;
+}
+
+.wedding-countdown h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.625rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.wedding-countdown__date {
+  margin: .8rem 0 1.7rem;
+  color: #685c54;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  line-height: 1.4;
+}
+
+.wedding-countdown__units {
+  --rule-color: #c8beb6;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 34rem);
+  margin: 0 auto;
+  padding: .9rem 0;
+  border-block: 1px solid var(--rule-color);
+}
+
+.wedding-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .38rem;
+  padding-inline: .2rem;
+}
+
+.wedding-countdown__unit + .wedding-countdown__unit {
+  border-inline-start: 1px solid var(--rule-color);
+}
+
+.wedding-countdown__unit dt {
+  order: 1;
+  color: #685c54;
+  font-size: .875rem;
+  letter-spacing: .045em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.wedding-countdown__unit dd {
+  margin: 0;
+  font-size: clamp(1.85rem, 8vw, 3.5rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+}
+
+.wedding-countdown__complete {
+  margin: 1rem 0 0;
+  color: #685c54;
+}
+
+.wedding-countdown__complete[hidden] {
+  display: none;
+}
