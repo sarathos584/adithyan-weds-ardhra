@@ -1,6 +1,13 @@
-# Amorette invitation preview
+# ആർദ്ര & ആദിത്യൻ
 
-This Next.js project serves the authorized [Amorette snapshot](https://amorette.framer.website/) at its root. The document and its browser assets are stored locally. The preview uses the published layout and animation runtime.
+The original Amorette invitation layout and botanical card serve the bride’s and groom’s invitations in Malayalam.
+
+| Invitation | Full site | Digital card | Directions |
+| --- | --- | --- | --- |
+| Bride | `/` and `/bride` | `/card` and `/bride/card` | Bride’s home |
+| Groom | `/groom` | `/groom/card` | Bride’s home and Royal Avenue Auditorium |
+
+Each full invitation links to its digital card and the other side in the footer. The earlier editorial draft is available at `/editorial-preview`.
 
 ## Run locally
 
@@ -13,28 +20,24 @@ npm run dev
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
-The earlier hand-built invitation draft is available at `/editorial-preview`.
+## Update wedding details
 
-The shareable Nikah card is available at `/card`. It fits within the viewport in portrait and landscape and includes the venue’s Google Maps link. The card’s sharing image is stored in `public/card/invite-preview.jpg`.
+Edit `app/invitations.ts` for the invitation text, dates, family details, or venue links. The two invitation routes use `reference/amorette.html` and its existing animation runtime. `app/invitation-document.ts` supplies the same content to both the captured HTML and the runtime. The countdown uses the beginning of the ceremony window, 10:00 am IST on 27 December 2026.
 
-## Layout
+The original digital card layout lives in `app/card` and is shared by both sides. When details change, capture each card article at its desktop size and replace the matching 900 × 1260 JPEG in `public/wedding/`. `public/card/invite-preview.jpg` is the legacy URL for the bride’s JPEG. Set `NEXT_PUBLIC_SITE_URL` to the public origin at build time for absolute social preview URLs. On Vercel the project’s production URL is used if the variable is omitted.
 
-- `reference/amorette.html` contains the captured document.
-- `public/_amorette/` contains the localized image variants, fonts, and published runtime.
-- `app/route.ts` serves the document and limits browser resource requests to the local origin.
+## Illustrations and fonts
 
-The local preview uses the couple and family details from the physical invitation and links to the venue using the supplied Google Maps URL. The couple’s sepia illustrations are based on the supplied photograph.
+The built-in image generation tool recreated five illustrations in the original sepia style using the three provided photographs. Both invitations use the same illustration files in `public/wedding/illustrations/`. The floral border on the digital card is the original artwork in `public/card/botanical-corner.webp`.
 
-The countdown uses 12:30 pm IST, the first time printed on the card. It reads the target from the `datetime` attribute on the `<time>` element in `reference/amorette.html`. Update that attribute and the visible date together if the countdown target changes.
-
-## Card artwork
-
-The [botanical corner](public/card/botanical-corner.webp) was made with the built-in image generation tool. The card reuses it in two corners. The sharing image is a crop of the rendered page. Update it when changing the invitation details or artwork.
+Gayathri is used for Malayalam headings and Manjari for body text. The corresponding Open Font Licenses are in `public/wedding/fonts/`. [Gayathri](https://smc.org.in/en/fonts/gayathri/), [Manjari](https://smc.org.in/fonts/manjari/)
 
 <details>
 <summary>Generation prompt</summary>
 
-> Use case: illustration-story. Generate a single original corner floral illustration for an heirloom Nikah wedding card. Asset is a square transparent PNG. The attached wedding stationery image is only a style reference for the illustrated creamy roses, muted grey olive leaves and fine botanical stems. Focus exclusively on the flowers; take no text, borders, layout, card background, or app chrome from it. Compose as a top-left corner decoration: the stems and two lush ivory garden roses with faint champagne centers gather close to the top-left corner, wisps of tiny white jasmine and delicate muted olive foliage travel thinly along the top edge toward the right and down the left edge. Build a recognizably L-shaped silhouette with open lower-right quadrant, generous genuine transparent alpha between the smaller sprigs and across the lower-right. Delicate hand-painted botanical watercolor on transparent background, antique French garden print, pale warm highlights and soft greens, very fine leaf veins, understated and airy. The artwork can touch the outer top and left edges. No hard mask through flower heads, no pots, no border or outlines, no shadow or paper rectangle, no typography, no symbols, no watermark.
+> Make one replacement illustration for the existing wedding website. References 1–3 are photographs of the exact current couple whose facial identity, facial hair, hairstyles, warm smiles and skin tones must be the recognizable subject. Reference 4 is the old site's five illustrations, for style and composition only. Do not depict the people from reference 4. Match the original website's restrained warm neutral sepia, fine vintage graphite and watercolor engraved-photo texture, and soft feathered fade into true transparent alpha around the vignette for overlay on aged ivory paper. Keep enough transparent canvas margin at each edge, crop like the corresponding vignette. No background rectangle, no paper tint baked behind it, no text or ornamental frame. One illustration only.
+
+The five composition prompts specified a standing portrait with a bouquet, the couple seated by a window, the couple with an open photo album, the couple at a tea table, and the couple under an umbrella.
 
 </details>
 
