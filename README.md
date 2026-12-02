@@ -1,6 +1,6 @@
-# ആർദ്ര & ആദിത്യൻ
+# Ardra & Adithyan
 
-The original Amorette invitation layout and botanical card serve the bride’s and groom’s invitations in Malayalam.
+The original Amorette invitation layout and botanical card serve the bride’s and groom’s invitations in English.
 
 | Invitation | Full site | Digital card | Directions |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ The original digital card layout lives in `app/card` and is shared by both sides
 
 The built-in image generation tool recreated five illustrations in the original sepia style using the three provided photographs. Both invitations use the same illustration files in `public/wedding/illustrations/`. The floral border on the digital card is the original artwork in `public/card/botanical-corner.webp`.
 
-Gayathri is used for Malayalam headings and Manjari for body text. The corresponding Open Font Licenses are in `public/wedding/fonts/`. [Gayathri](https://smc.org.in/en/fonts/gayathri/), [Manjari](https://smc.org.in/fonts/manjari/)
+The invitation uses the original Cormorant typography, and the card uses Allura for the couple’s names.
 
 <details>
 <summary>Generation prompt</summary>

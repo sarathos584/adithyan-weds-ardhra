@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { ceremony, invitations, type Invitation, type Side } from "./invitations";
+import { ceremony, invitations, weddingLocality, type Invitation, type Side } from "./invitations";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -24,8 +24,7 @@ function escapeHtml(value: string) {
 
 function animationSpans(text: string) {
   return text.split(" ").map((word) => {
-    const characters = /[\u0D00-\u0D7F]/.test(word) ? [word] : Array.from(word);
-    const spans = characters.map((character) => (
+    const spans = Array.from(word).map((character) => (
       `<span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">${escapeHtml(character)}</span>`
     )).join("");
     return `<span style="white-space:${word.length <= 12 ? "nowrap" : "unset"}">${spans}</span>`;
@@ -53,45 +52,43 @@ function makeContent(side: Side, path: string) {
     firstName: first.name,
     secondName: second.name,
     label: invitation.label,
-    familyNav: "കുടുംബം",
-    ceremonyNav: "വിവാഹം",
-    menu: "മെനു",
-    close: "അടയ്ക്കുക",
-    bouquetLabel: "പൂച്ചെണ്ട് പിടിക്കുക",
-    locality: "കാരലാപൊയിൽ",
-    region: "കേരളം",
-    month: "ഡിസംബർ",
+    familyNav: "Families",
+    ceremonyNav: "Ceremony",
+    bouquetLabel: "Catch the bouquet",
+    locality: weddingLocality,
+    region: "Kerala",
+    month: "December",
     day: wedding.date.slice(8, 10),
     year: wedding.date.slice(0, 4),
-    invitationTitle: "സ്നേഹപൂർവം ക്ഷണിക്കുന്നു",
+    invitationTitle: "You’re warmly invited",
     message: invitation.message,
-    familyLabel: "ഞങ്ങളുടെ കുടുംബം",
-    familyTitle: "മാതാപിതാക്കളുടെ അനുഗ്രഹത്തോടെ",
-    familyDetails: `${first.name}, ${first.parents}. ${second.name}, ${second.parents}. സ്നേഹപൂർവം, ${invitation.hosts}. ബന്ധപ്പെടാൻ ${invitation.phones.join(" · ")}.`,
+    familyLabel: "Our families",
+    familyTitle: "With our parents’ blessings",
+    familyDetails: `${first.name} ${first.parents}. ${second.name} ${second.parents}. With love, ${invitation.hosts}. Contact ${invitation.phones.join(" · ")}.`,
     ceremonyTitle: ceremony.title,
-    venueLabel: "വിവാഹവേദി",
+    venueLabel: "Wedding venue",
     venueName: wedding.venue.name,
     venueAddress: wedding.venue.address,
     ceremonyDate: `${wedding.dateLabel} · ${ceremony.malayalamDate}`,
     ceremonyTime: wedding.timeLabel,
     arrival: wedding.note ?? "",
     ceremonyMap: wedding.venue.url,
-    ceremonyMapLabel: `${wedding.venue.name} മാപ്പിൽ കാണുക`,
+    ceremonyMapLabel: `View ${wedding.venue.name} on Google Maps`,
     reception: `${reception.title} · ${receptionDate}${reception.timeLabel}${reception.venue ? ` · ${reception.venue.name}, ${reception.venue.address}` : ""}`,
     receptionMap: reception.venue?.url ?? "",
-    receptionMapLabel: reception.venue ? `${reception.venue.name} മാപ്പിൽ കാണുക` : "",
+    receptionMapLabel: reception.venue ? `View ${reception.venue.name} on Google Maps` : "",
     countdownTarget: wedding.startsAt,
-    countdownDate: `${wedding.dateLabel} · രാവിലെ 10 മണി`,
-    countdownLabel: "വിവാഹത്തിലേക്ക് ഇനി",
-    countdownComplete: "വിവാഹദിനം വന്നെത്തി.",
-    countdownDays: "ദിവസം",
-    countdownHours: "മണിക്കൂർ",
-    countdownMinutes: "മിനിറ്റ്",
-    countdownSeconds: "സെക്കൻഡ്",
+    countdownDate: `${wedding.dateLabel} · 10:00 am IST`,
+    countdownLabel: "Until the wedding",
+    countdownComplete: "The wedding day is here.",
+    countdownDays: "Days",
+    countdownHours: "Hours",
+    countdownMinutes: "Minutes",
+    countdownSeconds: "Seconds",
     footerDate: wedding.dateLabel,
     footerPlace: wedding.venue.name + ", " + wedding.venue.address,
     cardUrl: `/${side}/card`,
-    cardLabel: "ഡിജിറ്റൽ കാർഡ്",
+    cardLabel: "Digital card",
     otherUrl: `/${otherSide}`,
     otherLabel: invitations[otherSide].label,
   };

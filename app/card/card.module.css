@@ -16,7 +16,6 @@
   min-inline-size: 0;
   padding: var(--top) max(var(--gutter), env(safe-area-inset-right)) var(--bottom) max(var(--gutter), env(safe-area-inset-left));
   background: radial-gradient(ellipse at 48% 30%, #f2ece2 5%, #e8dfd2 100%);
-  font-family: Manjari, var(--sans);
 }
 
 .card {
@@ -107,7 +106,7 @@
 }
 
 .blessing {
-  font: 400 4.6cqi/1.45 Manjari, var(--serif);
+  font: 400 4.6cqi/1.45 var(--serif);
   color: var(--gold-ink);
 }
 
@@ -134,7 +133,7 @@
 .eyebrow {
   margin-block: 3.2cqi 3.6cqi;
   color: var(--gold-ink);
-  font: 400 5.1cqi/1.15 Manjari, var(--serif);
+  font: 400 5.1cqi/1.15 var(--serif);
   letter-spacing: .22em;
   text-transform: uppercase;
 }
@@ -145,7 +144,7 @@
   gap: .3cqi;
   inline-size: 100%;
   color: var(--gold-ink);
-  font: 400 9.6cqi/1.08 Gayathri, Allura, var(--serif);
+  font: 400 9.6cqi/1.08 Allura, var(--serif);
 }
 
 .names > span { max-inline-size: 100%; }
@@ -178,7 +177,7 @@
 .details dt {
   margin-block-end: .6cqi;
   color: var(--gold-ink);
-  font: 600 2.55cqi/1.25 Manjari, var(--sans);
+  font: 600 2.55cqi/1.25 var(--sans);
   letter-spacing: .17em;
   text-transform: uppercase;
 }
@@ -209,7 +208,7 @@
   min-block-size: 24px;
   padding: 0 .5em;
   color: var(--gold-ink);
-  font: 600 3.05cqi/1.25 Manjari, var(--sans);
+  font: 600 3.05cqi/1.25 var(--sans);
   text-decoration-thickness: 1px;
   text-underline-offset: .22em;
 }

@@ -1,31 +1,32 @@
-export const bride = "ആർദ്ര";
-export const groom = "ആദിത്യൻ";
+export const bride = "Ardra";
+export const groom = "Adithyan";
 export const couple = `${bride} & ${groom}`;
+export const weddingLocality = "Karalapoyil";
 
 export const ceremony = {
   date: "2026-12-27",
   startsAt: "2026-12-27T10:00:00+05:30",
-  dateLabel: "2026 ഡിസംബർ 27, ഞായറാഴ്ച",
-  malayalamDate: "1202 ധനു 12",
-  timeLabel: "രാവിലെ 10.00-നും 11.00-നും മധ്യേ",
-  title: "വിവാഹ മുഹൂർത്തം",
+  dateLabel: "Sunday, 27 December 2026",
+  malayalamDate: "12 Dhanu 1202",
+  timeLabel: "10:00–11:00 am",
+  title: "Wedding Ceremony",
 };
 
 const brideHome = {
-  name: "വധുഗൃഹം",
-  address: "തേറച്ചാലിൽ, പറമ്പിന്റെമുകൾ, കാരലാപൊയിൽ",
+  name: "Bride’s Home",
+  address: `Therachaalil, Parambinte Mukal, ${weddingLocality}`,
   url: "https://maps.google.com/?q=11.437366,75.788528",
 };
 
 const auditorium = {
-  name: "റോയൽ അവന്യൂ ഓഡിറ്റോറിയം",
-  address: "കൂട്ടാലിട",
+  name: "Royal Avenue Auditorium",
+  address: "Koottalida",
   url: "https://maps.app.goo.gl/UyfAskvRrt7YSK3bA?g_st=iwb",
 };
 
 const people = {
-  bride: { name: bride, parents: "പരേതനായ പ്രകാശൻ എൻ. സി.യുടെയും സജിതയുടെയും മകൾ" },
-  groom: { name: groom, parents: "പി. കെ. ഗോപാലൻകുട്ടിയുടെയും ലീനയുടെയും മകൻ" },
+  bride: { name: bride, parents: "is the daughter of Prakashan N. C. (late) and Sajitha" },
+  groom: { name: groom, parents: "is the son of P. K. Gopalankutty and Leena" },
 };
 
 type Venue = typeof brideHome;
@@ -54,33 +55,33 @@ type Invitation = {
 
 export const invitations = {
   bride: {
-    label: "വധുവിന്റെ ക്ഷണം",
+    label: "Bride’s Invitation",
     names: [people.bride, people.groom],
-    message: "ആർദ്രയുടെയും ആദിത്യന്റെയും വിവാഹം മംഗളമാക്കിത്തരുവാൻ താങ്കളെയും കുടുംബത്തെയും സ്നേഹപൂർവം ക്ഷണിക്കുന്നു. വിവാഹദിവസം രാവിലെ 9 മണിക്ക് മുമ്പായി ഞങ്ങളുടെ വീട്ടിൽ എത്തിച്ചേരുമല്ലോ.",
-    hosts: "സജിത പ്രകാശൻ, തേറച്ചാലിൽ",
+    message: "You and your family are warmly invited to the wedding of Ardra and Adithyan. Please join us at our home before 9:00 am on the wedding day.",
+    hosts: "Sajitha Prakashan, Therachaalil",
     phones: ["9946815230"],
-    wedding: { ...ceremony, note: "രാവിലെ 9 മണിക്ക് മുമ്പായി എത്തിച്ചേരുക.", venue: brideHome },
+    wedding: { ...ceremony, note: "Please arrive before 9:00 am.", venue: brideHome },
     reception: {
-      title: "സുഹൃത് സൽക്കാരം",
+      title: "Gathering with Friends",
       date: "2026-12-26",
       startsAt: "2026-12-26T16:00:00+05:30",
-      dateLabel: "2026 ഡിസംബർ 26, ശനിയാഴ്ച",
-      timeLabel: "വൈകുന്നേരം 4 മണിക്ക് ശേഷം",
+      dateLabel: "Saturday, 26 December 2026",
+      timeLabel: "From 4:00 pm",
     },
   },
   groom: {
-    label: "വരന്റെ ക്ഷണം",
+    label: "Groom’s Invitation",
     names: [people.groom, people.bride],
-    message: "ഞങ്ങളുടെ മകൻ ആദിത്യന്റെയും ആർദ്രയുടെയും വിവാഹത്തോടനുബന്ധിച്ച് അന്നേദിവസം വൈകുന്നേരം 4 മണിക്ക് ശേഷം കൂട്ടാലിട റോയൽ അവന്യൂ ഓഡിറ്റോറിയത്തിൽ ഒരുക്കുന്ന സ്നേഹവിരുന്നിൽ പങ്കെടുക്കുവാൻ താങ്കളെയും കുടുംബത്തെയും സ്നേഹപൂർവം ക്ഷണിക്കുന്നു.",
-    hosts: "പി. കെ. ഗോപാലൻകുട്ടി കോളിക്കടവ്, ലീന",
+    message: "You and your family are warmly invited to a reception celebrating the wedding of our son Adithyan and Ardra. Please join us at Royal Avenue Auditorium, Koottalida, from 4:00 pm on the wedding day.",
+    hosts: "P. K. Gopalankutty Kollikkadavu and Leena",
     phones: ["8606392009", "9961188507"],
     wedding: { ...ceremony, venue: brideHome },
     reception: {
-      title: "സ്നേഹവിരുന്ന്",
+      title: "Wedding Reception",
       date: ceremony.date,
       startsAt: "2026-12-27T16:00:00+05:30",
       dateLabel: ceremony.dateLabel,
-      timeLabel: "വൈകുന്നേരം 4 മണിക്ക് ശേഷം",
+      timeLabel: "From 4:00 pm",
       venue: auditorium,
     },
   },

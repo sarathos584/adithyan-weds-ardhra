@@ -1,12 +1,3 @@
-html[lang="ml"] :is(.framer-text, .wedding-countdown) {
-  font-family: Manjari, var(--framer-font-family, "Cormorant Infant"), serif !important;
-}
-
-html[lang="ml"] :is(h2, h3, h4).framer-text,
-html[lang="ml"] .wedding-countdown h2 {
-  font-family: Gayathri, var(--framer-font-family, "Cormorant Infant"), serif !important;
-}
-
 #ceremony .framer-5mnjvk {
   max-inline-size: 100%;
   white-space: normal;

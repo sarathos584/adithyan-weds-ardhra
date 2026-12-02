@@ -18,7 +18,7 @@ export function cardMetadata(side: Side): Metadata {
     description,
     icons: { icon: "/_amorette/media/SUT7D3JJSAketkSFAvOi4FMcPU.png" },
     alternates: hasSiteUrl ? { canonical: path } : undefined,
-    openGraph: { type: "website", locale: "ml_IN", url: hasSiteUrl ? path : undefined, title, description, images },
+    openGraph: { type: "website", locale: "en_IN", url: hasSiteUrl ? path : undefined, title, description, images },
     twitter: { card: "summary_large_image", title, description, images },
   };
 }
@@ -43,7 +43,7 @@ export function WeddingCard({ side }: { side: Side }) {
         <div className={styles.florals} aria-hidden="true" />
         <div className={styles.content}>
           <header className={styles.heading}>
-            <p className={styles.blessing}>സ്നേഹപൂർവം ക്ഷണിക്കുന്നു</p>
+            <p className={styles.blessing}>You’re warmly invited</p>
             <div className={styles.ornament} aria-hidden="true"><span>✧</span></div>
             <p className={styles.eyebrow}>{invitation.label}</p>
             <h1 className={styles.names} id="couple-names">
@@ -57,17 +57,17 @@ export function WeddingCard({ side }: { side: Side }) {
             <div className={styles.ornament} aria-hidden="true"><span>✧</span></div>
             <dl className={styles.details}>
               <div>
-                <dt>തീയതി</dt>
+                <dt>Date</dt>
                 <dd><time dateTime={wedding.date}>{wedding.dateLabel}</time></dd>
                 <dd className={styles.secondary}>{ceremony.malayalamDate}</dd>
               </div>
               <div>
-                <dt>മുഹൂർത്തം</dt>
+                <dt>Ceremony time</dt>
                 <dd><time dateTime={wedding.startsAt}>{wedding.timeLabel}</time></dd>
                 {wedding.note && <dd className={styles.secondary}>{wedding.note}</dd>}
               </div>
               <div>
-                <dt>വിവാഹവേദി</dt>
+                <dt>Wedding venue</dt>
                 <dd>{wedding.venue.name}</dd>
                 <dd className={styles.secondary}>{wedding.venue.address}</dd>
                 <dd className={styles.secondary}>
@@ -79,8 +79,8 @@ export function WeddingCard({ side }: { side: Side }) {
               </div>
             </dl>
             <div className={styles.mapLinks}>
-              <MapLink venue={wedding.venue} label={reception.venue ? "വധുഗൃഹം" : "വഴി കാണുക"} />
-              {reception.venue && <MapLink venue={reception.venue} label="ഓഡിറ്റോറിയം" />}
+              <MapLink venue={wedding.venue} label={reception.venue ? "Bride’s home" : "View on map"} />
+              {reception.venue && <MapLink venue={reception.venue} label="Royal Avenue" />}
             </div>
           </div>
         </div>
