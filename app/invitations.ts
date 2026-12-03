@@ -1,4 +1,4 @@
-export const bride = "Ardra";
+export const bride = "Ardhra";
 export const groom = "Adithyan";
 export const couple = `${bride} & ${groom}`;
 export const weddingLocality = "Karalapoyil";
@@ -14,7 +14,7 @@ export const ceremony = {
 
 const brideHome = {
   name: "Bride’s Home",
-  address: `Therachaalil, Parambinte Mukal, ${weddingLocality}`,
+  address: `Nherachalil, Parambinte Mukal, ${weddingLocality}`,
   url: "https://maps.google.com/?q=11.437366,75.788528",
 };
 
@@ -57,8 +57,8 @@ export const invitations = {
   bride: {
     label: "Bride’s Invitation",
     names: [people.bride, people.groom],
-    message: "You and your family are warmly invited to the wedding of Ardra and Adithyan. Please join us at our home before 9:00 am on the wedding day.",
-    hosts: "Sajitha Prakashan, Therachaalil",
+    message: "You and your family are warmly invited to the wedding of Ardhra and Adithyan. Please join us at our home before 9:00 am on the wedding day.",
+    hosts: "Sajitha Prakashan, Nherachalil",
     phones: ["9946815230"],
     wedding: { ...ceremony, note: "Please arrive before 9:00 am.", venue: brideHome },
     reception: {
@@ -72,7 +72,7 @@ export const invitations = {
   groom: {
     label: "Groom’s Invitation",
     names: [people.groom, people.bride],
-    message: "You and your family are warmly invited to a reception celebrating the wedding of our son Adithyan and Ardra. Please join us at Royal Avenue Auditorium, Koottalida, from 4:00 pm on the wedding day.",
+    message: "You and your family are warmly invited to a reception celebrating the wedding of our son Adithyan and Ardhra. Please join us at Royal Avenue Auditorium, Koottalida, from 4:00 pm on the wedding day.",
     hosts: "P. K. Gopalankutty Kollikkadavu and Leena",
     phones: ["8606392009", "9961188507"],
     wedding: { ...ceremony, venue: brideHome },

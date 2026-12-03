@@ -1,4 +1,4 @@
-# Ardra & Adithyan
+# Ardhra & Adithyan
 
 The original Amorette invitation layout and botanical card serve the bride’s and groom’s invitations in English.
 
