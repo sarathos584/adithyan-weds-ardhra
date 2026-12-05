@@ -7,7 +7,7 @@ The original Amorette invitation layout and botanical card serve the bride’s a
 | Bride | `/` and `/bride` | `/card` and `/bride/card` | Bride’s home |
 | Groom | `/groom` | `/groom/card` | Bride’s home and Royal Avenue Auditorium |
 
-Each full invitation links to its digital card and the other side in the footer. The earlier editorial draft is available at `/editorial-preview`.
+The groom’s invitation links to the bride’s invitation in the footer. The digital cards are accessible at the direct paths above. The earlier editorial draft is available at `/editorial-preview`.
 
 ## Run locally
 

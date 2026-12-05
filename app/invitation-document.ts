@@ -35,7 +35,6 @@ function makeContent(side: Side, path: string) {
   const invitation: Invitation = invitations[side];
   const [first, second] = invitation.names;
   const { wedding, reception } = invitation;
-  const otherSide = side === "bride" ? "groom" : "bride";
   const origin = process.env.NEXT_PUBLIC_SITE_URL
     ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined);
   const canonical = origin ? new URL(path, origin).href : path;
@@ -47,11 +46,10 @@ function makeContent(side: Side, path: string) {
     relativePath: `.${path}`,
     canonical,
     shareImage: origin ? new URL(image, origin).href : image,
-    title: `${first.name} & ${second.name} · ${invitation.label}`,
-    description: `${wedding.dateLabel} · ${wedding.venue.name} · ${invitation.label}`,
+    title: `${first.name} & ${second.name}`,
+    description: `${wedding.dateLabel} · ${wedding.venue.name}`,
     firstName: first.name,
     secondName: second.name,
-    label: invitation.label,
     familyNav: "Families",
     ceremonyNav: "Ceremony",
     bouquetLabel: "Catch the bouquet",
@@ -87,10 +85,8 @@ function makeContent(side: Side, path: string) {
     countdownSeconds: "Seconds",
     footerDate: wedding.dateLabel,
     footerPlace: wedding.venue.name + ", " + wedding.venue.address,
-    cardUrl: `/${side}/card`,
-    cardLabel: "Digital card",
-    otherUrl: `/${otherSide}`,
-    otherLabel: invitations[otherSide].label,
+    otherUrl: side === "groom" ? "/bride" : "",
+    otherLabel: "Bride’s side",
   };
 }
 
@@ -110,6 +106,9 @@ export async function renderInvitation(side: Side, path: string) {
     arrivalMarkup: content.arrival ? `<br>${escapedContent.arrival}` : "",
     receptionMapMarkup: content.receptionMap
       ? `<br><a ${anchorClass} href="${escapedContent.receptionMap}" target="_blank" rel="noopener">${escapedContent.receptionMapLabel}</a>`
+      : "",
+    otherLinkMarkup: content.otherUrl
+      ? `<br><a class="framer-text framer-styles-preset-119gaip" data-styles-preset="KLzZr1Rea" href="${escapedContent.otherUrl}">${escapedContent.otherLabel}</a>`
       : "",
   };
 

@@ -44,7 +44,6 @@ type WeddingEvent = {
 type Person = { name: string; parents: string };
 
 type Invitation = {
-  label: string;
   names: readonly [Person, Person];
   message: string;
   hosts: string;
@@ -55,7 +54,6 @@ type Invitation = {
 
 export const invitations = {
   bride: {
-    label: "Bride’s Invitation",
     names: [people.bride, people.groom],
     message: "You and your family are warmly invited to the wedding of Ardhra and Adithyan. Please join us at our home before 9:00 am on the wedding day.",
     hosts: "Sajitha Prakashan, Nherachalil",
@@ -70,7 +68,6 @@ export const invitations = {
     },
   },
   groom: {
-    label: "Groom’s Invitation",
     names: [people.groom, people.bride],
     message: "You and your family are warmly invited to a reception celebrating the wedding of our son Adithyan and Ardhra. Please join us at Royal Avenue Auditorium, Koottalida, from 4:00 pm on the wedding day.",
     hosts: "P. K. Gopalankutty Kollikkadavu and Leena",

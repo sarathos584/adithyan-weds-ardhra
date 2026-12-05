@@ -5,7 +5,7 @@ import styles from "./card.module.css";
 export function cardMetadata(side: Side): Metadata {
   const invitation: Invitation = invitations[side];
   const [first, second] = invitation.names;
-  const title = `${first.name} & ${second.name} · ${invitation.label}`;
+  const title = `${first.name} & ${second.name}`;
   const description = `${ceremony.dateLabel} · ${invitation.wedding.venue.name} · ${invitation.reception.title}`;
   const path = `/${side}/card`;
   const hasSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -45,7 +45,6 @@ export function WeddingCard({ side }: { side: Side }) {
           <header className={styles.heading}>
             <p className={styles.blessing}>You’re warmly invited</p>
             <div className={styles.ornament} aria-hidden="true"><span>✧</span></div>
-            <p className={styles.eyebrow}>{invitation.label}</p>
             <h1 className={styles.names} id="couple-names">
               <span>{first.name}</span>{" "}
               <span className={styles.ampersand}>&amp;</span>{" "}
