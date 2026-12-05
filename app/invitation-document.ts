@@ -85,8 +85,6 @@ function makeContent(side: Side, path: string) {
     countdownSeconds: "Seconds",
     footerDate: wedding.dateLabel,
     footerPlace: wedding.venue.name + ", " + wedding.venue.address,
-    otherUrl: side === "groom" ? "/bride" : "",
-    otherLabel: "Bride’s side",
   };
 }
 
@@ -106,9 +104,6 @@ export async function renderInvitation(side: Side, path: string) {
     arrivalMarkup: content.arrival ? `<br>${escapedContent.arrival}` : "",
     receptionMapMarkup: content.receptionMap
       ? `<br><a ${anchorClass} href="${escapedContent.receptionMap}" target="_blank" rel="noopener">${escapedContent.receptionMapLabel}</a>`
-      : "",
-    otherLinkMarkup: content.otherUrl
-      ? `<br><a class="framer-text framer-styles-preset-119gaip" data-styles-preset="KLzZr1Rea" href="${escapedContent.otherUrl}">${escapedContent.otherLabel}</a>`
       : "",
   };
 
